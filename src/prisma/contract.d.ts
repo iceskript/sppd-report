@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'920a87b50729a867e21706dd0fa5c3739e273a84ed89eb2f3525633b2d6ef85c'>;
+  StorageHashBase<'aec86cafbc618ec13c825d03e5046a6a27a6c745e50cf825a62605cbf89c1e48'>;
 export type ExecutionHash =
-  ExecutionHashBase<'0ff7f5c55037616d53a67c7c581c1178658b41c7a674a85dd59fc3b8f9dd8a49'>;
+  ExecutionHashBase<'d91eaeebbb263d05095c217094f1dcec84e66212fdd019e3d03f1f863f385d79'>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
 
@@ -270,7 +270,46 @@ type DefaultLiteralValue<CodecId extends string, Encoded> = CodecId extends keyo
   : Encoded;
 type ParameterizedOutputTypeFunctions = PgParameterizedOutputTypes;
 
-type FieldTypeOverrides = {};
+type FieldTypeOverrides = {
+  readonly public: {
+    readonly models: {
+      readonly BarisMatriks: {
+        readonly statusVerifikasi: {
+          readonly output: 'PENDING' | 'DISETUJUI' | 'REVISI';
+          readonly input: 'PENDING' | 'DISETUJUI' | 'REVISI';
+        };
+      };
+      readonly Dokumen: {
+        readonly jenis: {
+          readonly output: 'SPPD_BERTTD' | 'BILL_HOTEL' | 'TIKET' | 'FOTO_KEGIATAN';
+          readonly input: 'SPPD_BERTTD' | 'BILL_HOTEL' | 'TIKET' | 'FOTO_KEGIATAN';
+        };
+        readonly statusUpload: {
+          readonly output: 'BELUM' | 'SUDAH' | 'PERLU_REVISI';
+          readonly input: 'BELUM' | 'SUDAH' | 'PERLU_REVISI';
+        };
+      };
+      readonly PerjalananDinas: {
+        readonly status: {
+          readonly output: 'DRAFT' | 'BERJALAN' | 'SELESAI' | 'DIVERIFIKASI';
+          readonly input: 'DRAFT' | 'BERJALAN' | 'SELESAI' | 'DIVERIFIKASI';
+        };
+      };
+      readonly User: {
+        readonly role: {
+          readonly output: 'ADMIN' | 'USER' | 'KEUANGAN';
+          readonly input: 'ADMIN' | 'USER' | 'KEUANGAN';
+        };
+      };
+      readonly Verifikasi: {
+        readonly status: {
+          readonly output: 'PENDING' | 'DISETUJUI' | 'REVISI';
+          readonly input: 'PENDING' | 'DISETUJUI' | 'REVISI';
+        };
+      };
+    };
+  };
+};
 export type FieldOutputTypes = FieldTypesFromDomain<
   ContractBase['domain']['namespaces'],
   CodecTypes,
@@ -287,7 +326,44 @@ export type FieldInputTypes = FieldTypesFromDomain<
   'input',
   ContractBase['storage']['namespaces']
 >;
-type ColumnTypeOverrides = {};
+type ColumnTypeOverrides = {
+  readonly public: {
+    readonly BarisMatriks: {
+      readonly statusVerifikasi: {
+        readonly output: 'PENDING' | 'DISETUJUI' | 'REVISI';
+        readonly input: 'PENDING' | 'DISETUJUI' | 'REVISI';
+      };
+    };
+    readonly Dokumen: {
+      readonly jenis: {
+        readonly output: 'SPPD_BERTTD' | 'BILL_HOTEL' | 'TIKET' | 'FOTO_KEGIATAN';
+        readonly input: 'SPPD_BERTTD' | 'BILL_HOTEL' | 'TIKET' | 'FOTO_KEGIATAN';
+      };
+      readonly statusUpload: {
+        readonly output: 'BELUM' | 'SUDAH' | 'PERLU_REVISI';
+        readonly input: 'BELUM' | 'SUDAH' | 'PERLU_REVISI';
+      };
+    };
+    readonly PerjalananDinas: {
+      readonly status: {
+        readonly output: 'DRAFT' | 'BERJALAN' | 'SELESAI' | 'DIVERIFIKASI';
+        readonly input: 'DRAFT' | 'BERJALAN' | 'SELESAI' | 'DIVERIFIKASI';
+      };
+    };
+    readonly User: {
+      readonly role: {
+        readonly output: 'ADMIN' | 'USER' | 'KEUANGAN';
+        readonly input: 'ADMIN' | 'USER' | 'KEUANGAN';
+      };
+    };
+    readonly Verifikasi: {
+      readonly status: {
+        readonly output: 'PENDING' | 'DISETUJUI' | 'REVISI';
+        readonly input: 'PENDING' | 'DISETUJUI' | 'REVISI';
+      };
+    };
+  };
+};
 export type StorageColumnTypes = ColumnTypesFromStorage<
   ContractBase['storage'],
   CodecTypes,
@@ -304,32 +380,136 @@ export type StorageColumnInputTypes = ColumnTypesFromStorage<
 >;
 
 export namespace Models {
-  export type public_Post = {
-    authorId: FieldOutputTypes['public']['Post']['authorId'];
-    content: FieldOutputTypes['public']['Post']['content'];
-    createdAt: FieldOutputTypes['public']['Post']['createdAt'];
-    id: FieldOutputTypes['public']['Post']['id'];
-    title: FieldOutputTypes['public']['Post']['title'];
-    updatedAt: FieldOutputTypes['public']['Post']['updatedAt'];
-    author: public_User;
-    readonly [RelationKeys]?: 'author';
+  export type public_BarisMatriks = {
+    catatanRealisasi: FieldOutputTypes['public']['BarisMatriks']['catatanRealisasi'];
+    catatanVerifikator: FieldOutputTypes['public']['BarisMatriks']['catatanVerifikator'];
+    createdAt: FieldOutputTypes['public']['BarisMatriks']['createdAt'];
+    id: FieldOutputTypes['public']['BarisMatriks']['id'];
+    jumlahOh: FieldOutputTypes['public']['BarisMatriks']['jumlahOh'];
+    kegiatan: FieldOutputTypes['public']['BarisMatriks']['kegiatan'];
+    kodeAnggaranId: FieldOutputTypes['public']['BarisMatriks']['kodeAnggaranId'];
+    pelaksanaNama: FieldOutputTypes['public']['BarisMatriks']['pelaksanaNama'];
+    penginapanReal: FieldOutputTypes['public']['BarisMatriks']['penginapanReal'];
+    penginapanRencana: FieldOutputTypes['public']['BarisMatriks']['penginapanRencana'];
+    perjalananId: FieldOutputTypes['public']['BarisMatriks']['perjalananId'];
+    representatif: FieldOutputTypes['public']['BarisMatriks']['representatif'];
+    representatifReal: FieldOutputTypes['public']['BarisMatriks']['representatifReal'];
+    statusVerifikasi: FieldOutputTypes['public']['BarisMatriks']['statusVerifikasi'];
+    tanggalMulai: FieldOutputTypes['public']['BarisMatriks']['tanggalMulai'];
+    tanggalSelesai: FieldOutputTypes['public']['BarisMatriks']['tanggalSelesai'];
+    totalRealisasi: FieldOutputTypes['public']['BarisMatriks']['totalRealisasi'];
+    totalRencana: FieldOutputTypes['public']['BarisMatriks']['totalRencana'];
+    transportRealisasi: FieldOutputTypes['public']['BarisMatriks']['transportRealisasi'];
+    transportRencana: FieldOutputTypes['public']['BarisMatriks']['transportRencana'];
+    tujuan: FieldOutputTypes['public']['BarisMatriks']['tujuan'];
+    uhRealisasi: FieldOutputTypes['public']['BarisMatriks']['uhRealisasi'];
+    uhRencana: FieldOutputTypes['public']['BarisMatriks']['uhRencana'];
+    updatedAt: FieldOutputTypes['public']['BarisMatriks']['updatedAt'];
+    kodeAnggaran: public_KodeAnggaran;
+    perjalanan: public_PerjalananDinas;
+    readonly [RelationKeys]?: 'kodeAnggaran' | 'perjalanan';
+  };
+  export type public_Dokumen = {
+    createdAt: FieldOutputTypes['public']['Dokumen']['createdAt'];
+    deviceTimestamp: FieldOutputTypes['public']['Dokumen']['deviceTimestamp'];
+    filePath: FieldOutputTypes['public']['Dokumen']['filePath'];
+    id: FieldOutputTypes['public']['Dokumen']['id'];
+    jenis: FieldOutputTypes['public']['Dokumen']['jenis'];
+    latitude: FieldOutputTypes['public']['Dokumen']['latitude'];
+    longitude: FieldOutputTypes['public']['Dokumen']['longitude'];
+    perjalananId: FieldOutputTypes['public']['Dokumen']['perjalananId'];
+    statusUpload: FieldOutputTypes['public']['Dokumen']['statusUpload'];
+    updatedAt: FieldOutputTypes['public']['Dokumen']['updatedAt'];
+    uploadedAt: FieldOutputTypes['public']['Dokumen']['uploadedAt'];
+    perjalanan: public_PerjalananDinas;
+    readonly [RelationKeys]?: 'perjalanan';
+  };
+  export type public_KodeAnggaran = {
+    createdAt: FieldOutputTypes['public']['KodeAnggaran']['createdAt'];
+    id: FieldOutputTypes['public']['KodeAnggaran']['id'];
+    kode: FieldOutputTypes['public']['KodeAnggaran']['kode'];
+    paguAnggaran: FieldOutputTypes['public']['KodeAnggaran']['paguAnggaran'];
+    updatedAt: FieldOutputTypes['public']['KodeAnggaran']['updatedAt'];
+    uraian: FieldOutputTypes['public']['KodeAnggaran']['uraian'];
+    barisMatriks: public_BarisMatriks[];
+    readonly [RelationKeys]?: 'barisMatriks';
+  };
+  export type public_LogNotifikasi = {
+    channel: FieldOutputTypes['public']['LogNotifikasi']['channel'];
+    createdAt: FieldOutputTypes['public']['LogNotifikasi']['createdAt'];
+    id: FieldOutputTypes['public']['LogNotifikasi']['id'];
+    penerima: FieldOutputTypes['public']['LogNotifikasi']['penerima'];
+    perjalananId: FieldOutputTypes['public']['LogNotifikasi']['perjalananId'];
+    pesan: FieldOutputTypes['public']['LogNotifikasi']['pesan'];
+    status: FieldOutputTypes['public']['LogNotifikasi']['status'];
+    perjalanan: public_PerjalananDinas | null;
+    readonly [RelationKeys]?: 'perjalanan';
+  };
+  export type public_MasterTujuan = {
+    createdAt: FieldOutputTypes['public']['MasterTujuan']['createdAt'];
+    id: FieldOutputTypes['public']['MasterTujuan']['id'];
+    namaKota: FieldOutputTypes['public']['MasterTujuan']['namaKota'];
+    provinsi: FieldOutputTypes['public']['MasterTujuan']['provinsi'];
+    standarPenginapan: FieldOutputTypes['public']['MasterTujuan']['standarPenginapan'];
+    standarUH: FieldOutputTypes['public']['MasterTujuan']['standarUH'];
+    updatedAt: FieldOutputTypes['public']['MasterTujuan']['updatedAt'];
+    readonly [RelationKeys]?: never;
+  };
+  export type public_PerjalananDinas = {
+    createdAt: FieldOutputTypes['public']['PerjalananDinas']['createdAt'];
+    id: FieldOutputTypes['public']['PerjalananDinas']['id'];
+    noSt: FieldOutputTypes['public']['PerjalananDinas']['noSt'];
+    pelaksanaId: FieldOutputTypes['public']['PerjalananDinas']['pelaksanaId'];
+    perihal: FieldOutputTypes['public']['PerjalananDinas']['perihal'];
+    status: FieldOutputTypes['public']['PerjalananDinas']['status'];
+    updatedAt: FieldOutputTypes['public']['PerjalananDinas']['updatedAt'];
+    barisMatriks: public_BarisMatriks[];
+    dokumen: public_Dokumen[];
+    logNotifikasi: public_LogNotifikasi[];
+    pelaksana: public_User;
+    verifikasi: public_Verifikasi[];
+    readonly [RelationKeys]?:
+      'barisMatriks' | 'dokumen' | 'logNotifikasi' | 'pelaksana' | 'verifikasi';
   };
   export type public_User = {
     createdAt: FieldOutputTypes['public']['User']['createdAt'];
     email: FieldOutputTypes['public']['User']['email'];
+    golongan: FieldOutputTypes['public']['User']['golongan'];
     id: FieldOutputTypes['public']['User']['id'];
-    name: FieldOutputTypes['public']['User']['name'];
+    jabatan: FieldOutputTypes['public']['User']['jabatan'];
+    nama: FieldOutputTypes['public']['User']['nama'];
+    nip: FieldOutputTypes['public']['User']['nip'];
+    password: FieldOutputTypes['public']['User']['password'];
+    role: FieldOutputTypes['public']['User']['role'];
     updatedAt: FieldOutputTypes['public']['User']['updatedAt'];
-    username: FieldOutputTypes['public']['User']['username'];
-    posts: public_Post[];
-    readonly [RelationKeys]?: 'posts';
+    perjalananDibuat: public_PerjalananDinas[];
+    verifikasiDilakukan: public_Verifikasi[];
+    readonly [RelationKeys]?: 'perjalananDibuat' | 'verifikasiDilakukan';
+  };
+  export type public_Verifikasi = {
+    catatan: FieldOutputTypes['public']['Verifikasi']['catatan'];
+    createdAt: FieldOutputTypes['public']['Verifikasi']['createdAt'];
+    id: FieldOutputTypes['public']['Verifikasi']['id'];
+    perjalananId: FieldOutputTypes['public']['Verifikasi']['perjalananId'];
+    status: FieldOutputTypes['public']['Verifikasi']['status'];
+    verifiedAt: FieldOutputTypes['public']['Verifikasi']['verifiedAt'];
+    verifikatorId: FieldOutputTypes['public']['Verifikasi']['verifikatorId'];
+    perjalanan: public_PerjalananDinas;
+    verifikator: public_User;
+    readonly [RelationKeys]?: 'perjalanan' | 'verifikator';
   };
 }
 
 export declare const models: {
   public: {
-    Post: Models.public_Post;
+    BarisMatriks: Models.public_BarisMatriks;
+    Dokumen: Models.public_Dokumen;
+    KodeAnggaran: Models.public_KodeAnggaran;
+    LogNotifikasi: Models.public_LogNotifikasi;
+    MasterTujuan: Models.public_MasterTujuan;
+    PerjalananDinas: Models.public_PerjalananDinas;
     User: Models.public_User;
+    Verifikasi: Models.public_Verifikasi;
   };
 };
 
@@ -351,15 +531,15 @@ type ContractBase = Omit<
         readonly kind: 'postgres-schema';
         readonly entries: {
           readonly table: {
-            readonly Post: {
+            readonly BarisMatriks: {
               columns: {
-                readonly authorId: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
+                readonly catatanRealisasi: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
                   readonly many: false;
                 };
-                readonly content: {
+                readonly catatanVerifikator: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
@@ -374,19 +554,169 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
-                readonly title: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly jumlahOh: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly kegiatan: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly kodeAnggaranId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly pelaksanaNama: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly penginapanReal: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: true;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly penginapanRencana: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly perjalananId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly representatif: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly representatifReal: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: true;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly statusVerifikasi: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PENDING'>;
+                  };
+                  readonly many: false;
+                };
+                readonly tanggalMulai: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly tanggalSelesai: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly totalRealisasi: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: true;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly totalRencana: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly transportRealisasi: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: true;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly transportRencana: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly tujuan: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly uhRealisasi: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: true;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly uhRencana: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
                   readonly many: false;
                 };
                 readonly updatedAt: {
@@ -401,9 +731,15 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
-                  readonly name: 'Post_authorId_idx_e47547ed';
-                  readonly prefix: 'Post_authorId_idx';
-                  readonly columns: readonly ['authorId'];
+                  readonly name: 'BarisMatriks_kodeAnggaranId_idx_c96118de';
+                  readonly prefix: 'BarisMatriks_kodeAnggaranId_idx';
+                  readonly columns: readonly ['kodeAnggaranId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'BarisMatriks_perjalananId_idx_70b2c5f1';
+                  readonly prefix: 'BarisMatriks_perjalananId_idx';
+                  readonly columns: readonly ['perjalananId'];
                   readonly unique: false;
                 },
               ];
@@ -411,8 +747,384 @@ type ContractBase = Omit<
                 {
                   readonly source: {
                     readonly namespaceId: 'public' & NamespaceId;
-                    readonly tableName: 'Post';
-                    readonly columns: readonly ['authorId'];
+                    readonly tableName: 'BarisMatriks';
+                    readonly columns: readonly ['kodeAnggaranId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'KodeAnggaran';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'BarisMatriks';
+                    readonly columns: readonly ['perjalananId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'PerjalananDinas';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly Dokumen: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly deviceTimestamp: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly filePath: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly jenis: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly latitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly longitude: {
+                  readonly dataType: 'pg/float8';
+                  readonly codecId: 'pg/float8@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly perjalananId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly statusUpload: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'BELUM'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly uploadedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Dokumen_perjalananId_idx_70b2c5f1';
+                  readonly prefix: 'Dokumen_perjalananId_idx';
+                  readonly columns: readonly ['perjalananId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Dokumen';
+                    readonly columns: readonly ['perjalananId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'PerjalananDinas';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly KodeAnggaran: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly kode: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly paguAnggaran: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly uraian: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['kode'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly LogNotifikasi: {
+              columns: {
+                readonly channel: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly penerima: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly perjalananId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly pesan: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'LogNotifikasi_perjalananId_idx_70b2c5f1';
+                  readonly prefix: 'LogNotifikasi_perjalananId_idx';
+                  readonly columns: readonly ['perjalananId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'LogNotifikasi';
+                    readonly columns: readonly ['perjalananId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'PerjalananDinas';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+            readonly MasterTujuan: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly namaKota: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly provinsi: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly standarPenginapan: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly standarUH: {
+                  readonly dataType: 'pg/numeric';
+                  readonly codecId: 'pg/numeric@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/numeric@1', '0'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly PerjalananDinas: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly noSt: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly pelaksanaId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly perihal: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'DRAFT'>;
+                  };
+                  readonly many: false;
+                };
+                readonly updatedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['noSt'] }];
+              indexes: readonly [
+                {
+                  readonly name: 'PerjalananDinas_pelaksanaId_idx_7d18c7b9';
+                  readonly prefix: 'PerjalananDinas_pelaksanaId_idx';
+                  readonly columns: readonly ['pelaksanaId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'PerjalananDinas';
+                    readonly columns: readonly ['pelaksanaId'];
                   };
                   readonly target: {
                     readonly namespaceId: 'public' & NamespaceId;
@@ -438,20 +1150,50 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly id: {
-                  readonly dataType: 'pg/int4';
-                  readonly codecId: 'pg/int4@1';
-                  readonly nullable: false;
-                  readonly default: {
-                    readonly kind: 'function';
-                    readonly expression: 'autoincrement()';
-                  };
-                  readonly many: false;
-                };
-                readonly name: {
+                readonly golongan: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly jabatan: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly nama: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly nip: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly password: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: true;
+                  readonly many: false;
+                };
+                readonly role: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'USER'>;
+                  };
                   readonly many: false;
                 };
                 readonly updatedAt: {
@@ -461,17 +1203,131 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
-                readonly username: {
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [
+                { readonly columns: readonly ['email'] },
+                { readonly columns: readonly ['nip'] },
+              ];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
+            readonly Verifikasi: {
+              columns: {
+                readonly catatan: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: true;
                   readonly many: false;
                 };
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly perjalananId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly status: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'PENDING'>;
+                  };
+                  readonly many: false;
+                };
+                readonly verifiedAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly nullable: true;
+                  readonly typeParams: { readonly precision: 3 };
+                  readonly many: false;
+                };
+                readonly verifikatorId: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
               };
               primaryKey: { readonly columns: readonly ['id'] };
-              uniques: readonly [{ readonly columns: readonly ['email'] }];
-              indexes: readonly [];
-              foreignKeys: readonly [];
+              uniques: readonly [];
+              indexes: readonly [
+                {
+                  readonly name: 'Verifikasi_perjalananId_idx_70b2c5f1';
+                  readonly prefix: 'Verifikasi_perjalananId_idx';
+                  readonly columns: readonly ['perjalananId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'Verifikasi_verifikatorId_idx_2df24a7f';
+                  readonly prefix: 'Verifikasi_verifikatorId_idx';
+                  readonly columns: readonly ['verifikatorId'];
+                  readonly unique: false;
+                },
+              ];
+              foreignKeys: readonly [
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Verifikasi';
+                    readonly columns: readonly ['perjalananId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'PerjalananDinas';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+                {
+                  readonly source: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'Verifikasi';
+                    readonly columns: readonly ['verifikatorId'];
+                  };
+                  readonly target: {
+                    readonly namespaceId: 'public' & NamespaceId;
+                    readonly tableName: 'User';
+                    readonly columns: readonly ['id'];
+                  };
+                },
+              ];
+            };
+          };
+          readonly valueSet: {
+            readonly JenisDokumen: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['SPPD_BERTTD', 'BILL_HOTEL', 'TIKET', 'FOTO_KEGIATAN'];
+            };
+            readonly Role: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['ADMIN', 'USER', 'KEUANGAN'];
+            };
+            readonly StatusPerjalanan: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['DRAFT', 'BERJALAN', 'SELESAI', 'DIVERIFIKASI'];
+            };
+            readonly StatusUpload: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['BELUM', 'SUDAH', 'PERLU_REVISI'];
+            };
+            readonly StatusVerifikasi: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['PENDING', 'DISETUJUI', 'REVISI'];
             };
           };
         };
@@ -484,20 +1340,44 @@ type ContractBase = Omit<
   readonly target: 'postgres';
   readonly targetFamily: 'sql';
   readonly roots: {
-    readonly Post: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
+    readonly BarisMatriks: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'BarisMatriks';
+    };
+    readonly Dokumen: { readonly namespace: 'public' & NamespaceId; readonly model: 'Dokumen' };
+    readonly KodeAnggaran: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'KodeAnggaran';
+    };
+    readonly LogNotifikasi: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'LogNotifikasi';
+    };
+    readonly MasterTujuan: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'MasterTujuan';
+    };
+    readonly PerjalananDinas: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'PerjalananDinas';
+    };
     readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+    readonly Verifikasi: {
+      readonly namespace: 'public' & NamespaceId;
+      readonly model: 'Verifikasi';
+    };
   };
   readonly domain: {
     readonly namespaces: {
       readonly public: {
         readonly models: {
-          readonly Post: {
+          readonly BarisMatriks: {
             readonly fields: {
-              readonly authorId: {
-                readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              readonly catatanRealisasi: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly content: {
+              readonly catatanVerifikator: {
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -511,9 +1391,458 @@ type ContractBase = Omit<
               };
               readonly id: {
                 readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly jumlahOh: {
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly title: {
+              readonly kegiatan: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly kodeAnggaranId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly pelaksanaNama: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly penginapanReal: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly penginapanRencana: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly perjalananId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly representatif: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly representatifReal: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly statusVerifikasi: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly tanggalMulai: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly tanggalSelesai: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly totalRealisasi: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly totalRencana: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly transportRealisasi: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly transportRencana: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly tujuan: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly uhRealisasi: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly uhRencana: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly kodeAnggaran: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'KodeAnggaran';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['kodeAnggaranId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly perjalanan: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PerjalananDinas';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['perjalananId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'BarisMatriks';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly catatanRealisasi: { readonly column: 'catatanRealisasi' };
+                readonly catatanVerifikator: { readonly column: 'catatanVerifikator' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly jumlahOh: { readonly column: 'jumlahOh' };
+                readonly kegiatan: { readonly column: 'kegiatan' };
+                readonly kodeAnggaranId: { readonly column: 'kodeAnggaranId' };
+                readonly pelaksanaNama: { readonly column: 'pelaksanaNama' };
+                readonly penginapanReal: { readonly column: 'penginapanReal' };
+                readonly penginapanRencana: { readonly column: 'penginapanRencana' };
+                readonly perjalananId: { readonly column: 'perjalananId' };
+                readonly representatif: { readonly column: 'representatif' };
+                readonly representatifReal: { readonly column: 'representatifReal' };
+                readonly statusVerifikasi: { readonly column: 'statusVerifikasi' };
+                readonly tanggalMulai: { readonly column: 'tanggalMulai' };
+                readonly tanggalSelesai: { readonly column: 'tanggalSelesai' };
+                readonly totalRealisasi: { readonly column: 'totalRealisasi' };
+                readonly totalRencana: { readonly column: 'totalRencana' };
+                readonly transportRealisasi: { readonly column: 'transportRealisasi' };
+                readonly transportRencana: { readonly column: 'transportRencana' };
+                readonly tujuan: { readonly column: 'tujuan' };
+                readonly uhRealisasi: { readonly column: 'uhRealisasi' };
+                readonly uhRencana: { readonly column: 'uhRencana' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly Dokumen: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly deviceTimestamp: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly filePath: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly jenis: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly latitude: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly longitude: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/float8@1' };
+              };
+              readonly perjalananId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly statusUpload: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly uploadedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: {
+              readonly perjalanan: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PerjalananDinas';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['perjalananId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Dokumen';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly deviceTimestamp: { readonly column: 'deviceTimestamp' };
+                readonly filePath: { readonly column: 'filePath' };
+                readonly id: { readonly column: 'id' };
+                readonly jenis: { readonly column: 'jenis' };
+                readonly latitude: { readonly column: 'latitude' };
+                readonly longitude: { readonly column: 'longitude' };
+                readonly perjalananId: { readonly column: 'perjalananId' };
+                readonly statusUpload: { readonly column: 'statusUpload' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly uploadedAt: { readonly column: 'uploadedAt' };
+              };
+            };
+          };
+          readonly KodeAnggaran: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly kode: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly paguAnggaran: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly uraian: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly barisMatriks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BarisMatriks';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['kodeAnggaranId'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'KodeAnggaran';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly kode: { readonly column: 'kode' };
+                readonly paguAnggaran: { readonly column: 'paguAnggaran' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+                readonly uraian: { readonly column: 'uraian' };
+              };
+            };
+          };
+          readonly LogNotifikasi: {
+            readonly fields: {
+              readonly channel: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly penerima: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly perjalananId: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly pesan: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly perjalanan: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PerjalananDinas';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: true;
+                readonly on: {
+                  readonly localFields: readonly ['perjalananId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'LogNotifikasi';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly channel: { readonly column: 'channel' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly penerima: { readonly column: 'penerima' };
+                readonly perjalananId: { readonly column: 'perjalananId' };
+                readonly pesan: { readonly column: 'pesan' };
+                readonly status: { readonly column: 'status' };
+              };
+            };
+          };
+          readonly MasterTujuan: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly namaKota: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly provinsi: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly standarPenginapan: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly standarUH: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/numeric@1' };
+              };
+              readonly updatedAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'MasterTujuan';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly namaKota: { readonly column: 'namaKota' };
+                readonly provinsi: { readonly column: 'provinsi' };
+                readonly standarPenginapan: { readonly column: 'standarPenginapan' };
+                readonly standarUH: { readonly column: 'standarUH' };
+                readonly updatedAt: { readonly column: 'updatedAt' };
+              };
+            };
+          };
+          readonly PerjalananDinas: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly noSt: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly pelaksanaId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly perihal: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -527,25 +1856,70 @@ type ContractBase = Omit<
               };
             };
             readonly relations: {
-              readonly author: {
+              readonly barisMatriks: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'BarisMatriks';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['perjalananId'];
+                };
+              };
+              readonly dokumen: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Dokumen';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['perjalananId'];
+                };
+              };
+              readonly logNotifikasi: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'LogNotifikasi';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['perjalananId'];
+                };
+              };
+              readonly pelaksana: {
                 readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
                 readonly cardinality: 'N:1';
                 readonly nullable: false;
                 readonly on: {
-                  readonly localFields: readonly ['authorId'];
+                  readonly localFields: readonly ['pelaksanaId'];
                   readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly verifikasi: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Verifikasi';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['perjalananId'];
                 };
               };
             };
             readonly storage: {
-              readonly table: 'Post';
+              readonly table: 'PerjalananDinas';
               readonly namespaceId: 'public';
               readonly fields: {
-                readonly authorId: { readonly column: 'authorId' };
-                readonly content: { readonly column: 'content' };
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
-                readonly title: { readonly column: 'title' };
+                readonly noSt: { readonly column: 'noSt' };
+                readonly pelaksanaId: { readonly column: 'pelaksanaId' };
+                readonly perihal: { readonly column: 'perihal' };
+                readonly status: { readonly column: 'status' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };
@@ -564,12 +1938,32 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
+              readonly golongan: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
               readonly id: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly name: {
+              readonly jabatan: {
                 readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly nama: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly nip: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly password: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly role: {
+                readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
               readonly updatedAt: {
@@ -580,18 +1974,28 @@ type ContractBase = Omit<
                   readonly typeParams: { readonly precision: 3 };
                 };
               };
-              readonly username: {
-                readonly nullable: true;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
-              };
             };
             readonly relations: {
-              readonly posts: {
-                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'Post' };
+              readonly perjalananDibuat: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PerjalananDinas';
+                };
                 readonly cardinality: '1:N';
                 readonly on: {
                   readonly localFields: readonly ['id'];
-                  readonly targetFields: readonly ['authorId'];
+                  readonly targetFields: readonly ['pelaksanaId'];
+                };
+              };
+              readonly verifikasiDilakukan: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'Verifikasi';
+                };
+                readonly cardinality: '1:N';
+                readonly on: {
+                  readonly localFields: readonly ['id'];
+                  readonly targetFields: readonly ['verifikatorId'];
                 };
               };
             };
@@ -601,13 +2005,166 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly email: { readonly column: 'email' };
+                readonly golongan: { readonly column: 'golongan' };
                 readonly id: { readonly column: 'id' };
-                readonly name: { readonly column: 'name' };
+                readonly jabatan: { readonly column: 'jabatan' };
+                readonly nama: { readonly column: 'nama' };
+                readonly nip: { readonly column: 'nip' };
+                readonly password: { readonly column: 'password' };
+                readonly role: { readonly column: 'role' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
-                readonly username: { readonly column: 'username' };
               };
             };
           };
+          readonly Verifikasi: {
+            readonly fields: {
+              readonly catatan: {
+                readonly nullable: true;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly perjalananId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly status: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly verifiedAt: {
+                readonly nullable: true;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
+              };
+              readonly verifikatorId: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: {
+              readonly perjalanan: {
+                readonly to: {
+                  readonly namespace: 'public' & NamespaceId;
+                  readonly model: 'PerjalananDinas';
+                };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['perjalananId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+              readonly verifikator: {
+                readonly to: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
+                readonly cardinality: 'N:1';
+                readonly nullable: false;
+                readonly on: {
+                  readonly localFields: readonly ['verifikatorId'];
+                  readonly targetFields: readonly ['id'];
+                };
+              };
+            };
+            readonly storage: {
+              readonly table: 'Verifikasi';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly catatan: { readonly column: 'catatan' };
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly id: { readonly column: 'id' };
+                readonly perjalananId: { readonly column: 'perjalananId' };
+                readonly status: { readonly column: 'status' };
+                readonly verifiedAt: { readonly column: 'verifiedAt' };
+                readonly verifikatorId: { readonly column: 'verifikatorId' };
+              };
+            };
+          };
+        };
+        readonly enum: {
+          readonly JenisDokumen: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'SPPD_BERTTD'; readonly value: 'SPPD_BERTTD' },
+              { readonly name: 'BILL_HOTEL'; readonly value: 'BILL_HOTEL' },
+              { readonly name: 'TIKET'; readonly value: 'TIKET' },
+              { readonly name: 'FOTO_KEGIATAN'; readonly value: 'FOTO_KEGIATAN' },
+            ];
+          };
+          readonly Role: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+              { readonly name: 'USER'; readonly value: 'USER' },
+              { readonly name: 'KEUANGAN'; readonly value: 'KEUANGAN' },
+            ];
+          };
+          readonly StatusPerjalanan: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'DRAFT'; readonly value: 'DRAFT' },
+              { readonly name: 'BERJALAN'; readonly value: 'BERJALAN' },
+              { readonly name: 'SELESAI'; readonly value: 'SELESAI' },
+              { readonly name: 'DIVERIFIKASI'; readonly value: 'DIVERIFIKASI' },
+            ];
+          };
+          readonly StatusUpload: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'BELUM'; readonly value: 'BELUM' },
+              { readonly name: 'SUDAH'; readonly value: 'SUDAH' },
+              { readonly name: 'PERLU_REVISI'; readonly value: 'PERLU_REVISI' },
+            ];
+          };
+          readonly StatusVerifikasi: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'PENDING'; readonly value: 'PENDING' },
+              { readonly name: 'DISETUJUI'; readonly value: 'DISETUJUI' },
+              { readonly name: 'REVISI'; readonly value: 'REVISI' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly JenisDokumen: readonly [
+            { readonly name: 'SPPD_BERTTD'; readonly value: 'SPPD_BERTTD' },
+            { readonly name: 'BILL_HOTEL'; readonly value: 'BILL_HOTEL' },
+            { readonly name: 'TIKET'; readonly value: 'TIKET' },
+            { readonly name: 'FOTO_KEGIATAN'; readonly value: 'FOTO_KEGIATAN' },
+          ];
+          readonly Role: readonly [
+            { readonly name: 'ADMIN'; readonly value: 'ADMIN' },
+            { readonly name: 'USER'; readonly value: 'USER' },
+            { readonly name: 'KEUANGAN'; readonly value: 'KEUANGAN' },
+          ];
+          readonly StatusPerjalanan: readonly [
+            { readonly name: 'DRAFT'; readonly value: 'DRAFT' },
+            { readonly name: 'BERJALAN'; readonly value: 'BERJALAN' },
+            { readonly name: 'SELESAI'; readonly value: 'SELESAI' },
+            { readonly name: 'DIVERIFIKASI'; readonly value: 'DIVERIFIKASI' },
+          ];
+          readonly StatusUpload: readonly [
+            { readonly name: 'BELUM'; readonly value: 'BELUM' },
+            { readonly name: 'SUDAH'; readonly value: 'SUDAH' },
+            { readonly name: 'PERLU_REVISI'; readonly value: 'PERLU_REVISI' },
+          ];
+          readonly StatusVerifikasi: readonly [
+            { readonly name: 'PENDING'; readonly value: 'PENDING' },
+            { readonly name: 'DISETUJUI'; readonly value: 'DISETUJUI' },
+            { readonly name: 'REVISI'; readonly value: 'REVISI' },
+          ];
         };
       };
     };
@@ -649,14 +2206,10 @@ type ContractBase = Omit<
     readonly mutations: {
       readonly defaults: readonly [
         {
-          readonly onCreate: {
-            readonly id: 'timestampNow';
-            readonly kind: 'generator';
-            readonly params: { readonly precision: 3 };
-          };
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
-            readonly entry: 'Post';
-            readonly field: 'createdAt';
+            readonly entry: 'BarisMatriks';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },
@@ -672,8 +2225,16 @@ type ContractBase = Omit<
             readonly params: { readonly precision: 3 };
           };
           readonly ref: {
-            readonly entry: 'Post';
+            readonly entry: 'BarisMatriks';
             readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Dokumen';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },
@@ -683,9 +2244,105 @@ type ContractBase = Omit<
             readonly kind: 'generator';
             readonly params: { readonly precision: 3 };
           };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'Dokumen';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'KodeAnggaran';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'KodeAnggaran';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'LogNotifikasi';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'MasterTujuan';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'MasterTujuan';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'PerjalananDinas';
+            readonly field: 'id';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly onUpdate: {
+            readonly id: 'timestampNow';
+            readonly kind: 'generator';
+            readonly params: { readonly precision: 3 };
+          };
+          readonly ref: {
+            readonly entry: 'PerjalananDinas';
+            readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
           readonly ref: {
             readonly entry: 'User';
-            readonly field: 'createdAt';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },
@@ -703,6 +2360,14 @@ type ContractBase = Omit<
           readonly ref: {
             readonly entry: 'User';
             readonly field: 'updatedAt';
+            readonly namespace: 'public';
+          };
+        },
+        {
+          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
+          readonly ref: {
+            readonly entry: 'Verifikasi';
+            readonly field: 'id';
             readonly namespace: 'public';
           };
         },

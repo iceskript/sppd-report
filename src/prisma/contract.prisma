@@ -1,21 +1,205 @@
 // use prisma-8
 
+// ==========================================
+// 1. AUTENTIKASI & MANAJEMEN PENGGUNA
+// ==========================================
+
 model User {
-  id        Int                @id @default(autoincrement())
-  email     String             @unique
-  username  String?
-  name      String?
-  posts     Post[]
-  createdAt DateTime           @default(now()) @onCreate(now())
+  id        String   @id @onCreate(uuid())
+  nama      String
+  email     String   @unique
+  password  String?  // Opsional jika menggunakan SSO
+  role      Role     @default(USER)
+  nip       String?  @unique
+  jabatan   String?
+  golongan  String?
+  createdAt DateTime @default(now())
   updatedAt temporal.UpdatedAt
+
+  // Relasi
+  perjalananDibuat PerjalananDinas[] @relation("Pelaksana")
+  verifikasiDilakukan Verifikasi[]   @relation("Verifikator")
 }
 
-model Post {
-  id        Int                @id @default(autoincrement())
-  title     String
-  content   String?
-  author    User               @relation(fields: [authorId], references: [id])
-  authorId  Int
-  createdAt DateTime           @default(now()) @onCreate(now())
-  updatedAt temporal.UpdatedAt
+enum Role {
+  ADMIN
+  USER
+  KEUANGAN
+}
+
+// ==========================================
+// 2. MASTER DATA (POK / ANGGARAN)
+// ==========================================
+
+model KodeAnggaran {
+  id           String   @id @onCreate(uuid())
+  kode         String   @unique // Contoh: "524113" atau "2897.BMA.006"
+  uraian       String   // Contoh: "Belanja Perjalanan Dinas Dalam Kota"
+  paguAnggaran Decimal  @default(0)
+  
+  createdAt    DateTime @default(now())
+  updatedAt    temporal.UpdatedAt
+
+  // Relasi
+  barisMatriks BarisMatriks[]
+}
+
+model MasterTujuan {
+  id                String   @id @onCreate(uuid())
+  namaKota          String
+  provinsi          String
+  standarUH         Decimal  @default(0)
+  standarPenginapan Decimal  @default(0)
+  createdAt         DateTime @default(now())
+  updatedAt         temporal.UpdatedAt
+}
+
+
+// ==========================================
+// 3. INDUK PERJALANAN DINAS (SPPD)
+// ==========================================
+
+model PerjalananDinas {
+  id            String   @id @onCreate(uuid())
+  noSt          String   @unique // Nomor Surat Tugas
+  perihal       String
+  status        StatusPerjalanan @default(DRAFT)
+  
+  createdAt     DateTime @default(now())
+  updatedAt     temporal.UpdatedAt
+
+  // Relasi
+  pelaksanaId   String
+  pelaksana     User     @relation("Pelaksana", fields: [pelaksanaId], references: [id])
+  
+  barisMatriks  BarisMatriks[]
+  dokumen       Dokumen[]
+  verifikasi    Verifikasi[]
+  logNotifikasi LogNotifikasi[]
+}
+
+enum StatusPerjalanan {
+  DRAFT
+  BERJALAN
+  SELESAI
+  DIVERIFIKASI
+}
+
+// ==========================================
+// 4. MATRIKS (RENCANA & REALISASI)
+// ==========================================
+
+model BarisMatriks {
+  id              String   @id @onCreate(uuid())
+  
+  // --- BAGIAN RENCANA (Hanya Admin yang bisa edit) ---
+  kodeAnggaranId  String
+  kodeAnggaran    KodeAnggaran @relation(fields: [kodeAnggaranId], references: [id])
+  
+  kegiatan        String
+  tujuan          String
+  jumlahOh        Int      // OH (Orang Hari)
+  uhRencana       Decimal  @default(0) // Uang Harian
+  representatif   Decimal  @default(0)
+  transportRencana Decimal @default(0)
+  penginapanRencana Decimal @default(0)
+  totalRencana    Decimal  @default(0) 
+  
+  pelaksanaNama   String   // Teks bebas (bisa beda dengan user login)
+  tanggalMulai    DateTime 
+  tanggalSelesai  DateTime
+
+  // --- BAGIAN REALISASI (Bisa diisi/ditambah oleh User) ---
+  uhRealisasi       Decimal? @default(0)
+  representatifReal Decimal? @default(0)
+  transportRealisasi Decimal? @default(0)
+  penginapanReal    Decimal? @default(0)
+  totalRealisasi    Decimal? @default(0)
+  catatanRealisasi  String?
+
+  // --- BAGIAN VERIFIKASI (Status PPK/BOS) ---
+  statusVerifikasi StatusVerifikasi @default(PENDING)
+  catatanVerifikator String?
+
+  perjalananId    String
+  perjalanan      PerjalananDinas @relation(fields: [perjalananId], references: [id], onDelete: Cascade)
+
+  createdAt       DateTime @default(now())
+  updatedAt       temporal.UpdatedAt
+}
+
+enum StatusVerifikasi {
+  PENDING         // Belum diverifikasi
+  DISETUJUI       // Misal: "Sudah" / "Sudah PPK" / "BOS"
+  REVISI          // Minta revisi
+}
+
+// ==========================================
+// 5. DOKUMEN & BUKTI
+// ==========================================
+
+model Dokumen {
+  id            String   @id @onCreate(uuid())
+  jenis         JenisDokumen
+  filePath      String
+  statusUpload  StatusUpload @default(BELUM)
+  
+  // Metadata khusus foto dari HP
+  latitude      Float?      
+  longitude     Float?      
+  deviceTimestamp DateTime? 
+  
+  uploadedAt    DateTime?
+  createdAt     DateTime @default(now())
+  updatedAt     temporal.UpdatedAt
+
+  perjalananId  String
+  perjalanan    PerjalananDinas @relation(fields: [perjalananId], references: [id], onDelete: Cascade)
+}
+
+enum JenisDokumen {
+  SPPD_BERTTD
+  BILL_HOTEL
+  TIKET
+  FOTO_KEGIATAN
+}
+
+enum StatusUpload {
+  BELUM
+  SUDAH
+  PERLU_REVISI
+}
+
+// ==========================================
+// 6. VERIFIKASI KEUANGAN (GLOBAL PER SPPD)
+// ==========================================
+
+model Verifikasi {
+  id            String   @id @onCreate(uuid())
+  status        StatusVerifikasi @default(PENDING) 
+  catatan       String?
+  verifiedAt    DateTime?
+  createdAt     DateTime @default(now())
+
+  perjalananId  String
+  perjalanan    PerjalananDinas @relation(fields: [perjalananId], references: [id], onDelete: Cascade)
+  
+  verifikatorId String
+  verifikator   User     @relation("Verifikator", fields: [verifikatorId], references: [id])
+}
+
+// ==========================================
+// 7. LOG NOTIFIKASI (EMAIL / WA)
+// ==========================================
+
+model LogNotifikasi {
+  id            String   @id @onCreate(uuid())
+  channel       String   // "EMAIL" atau "WHATSAPP"
+  penerima      String   // Email atau Nomor HP
+  pesan         String
+  status        String   // "TERKIRIM" atau "GAGAL"
+  createdAt     DateTime @default(now())
+
+  perjalananId  String?
+  perjalanan    PerjalananDinas? @relation(fields: [perjalananId], references: [id], onDelete: SetNull)
 }
