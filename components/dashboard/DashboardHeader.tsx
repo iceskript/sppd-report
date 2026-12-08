@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { useAuth } from "@/hooks/useAuth";
+import type { UserRole } from "@/lib/authTypes";
 
-export default function DashboardHeader() {
-  const { user } = useAuth();
+export default function DashboardHeader({ role }: { role: UserRole }) {
 
   return (
     <header className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
@@ -29,7 +28,7 @@ export default function DashboardHeader() {
           Tahun anggaran{" "}
           <span className="font-mono font-medium text-slate-700">2026</span>
         </p>
-        {user.role === "ADMIN" ? (
+        {role === "ADMIN" ? (
           <Link
             href="/sppd/new"
             className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-primary-blue px-3.5 text-sm font-semibold text-white transition-colors hover:bg-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"

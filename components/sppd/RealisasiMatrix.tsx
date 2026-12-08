@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { FormEvent } from "react";
+import { createPortal } from "react-dom";
 import {
   CheckCircle2,
   ChevronDown,
@@ -62,6 +63,7 @@ export default function RealisasiMatrix() {
   const [isSaving, setIsSaving] = useState(false);
   const [toast, setToast] = useState<"saving" | "success" | null>(null);
   const [dropzoneKey, setDropzoneKey] = useState(0);
+  const [mounted, setMounted] = useState(false);
 
   const isReady =
     selectedItem !== "" &&
@@ -75,6 +77,11 @@ export default function RealisasiMatrix() {
     },
     [],
   );
+
+  useEffect(() => {
+    const frameId = window.requestAnimationFrame(() => setMounted(true));
+    return () => window.cancelAnimationFrame(frameId);
+  }, []);
 
   function openDialog() {
     setSelectedItem("");
@@ -176,7 +183,7 @@ export default function RealisasiMatrix() {
           <button
             type="button"
             onClick={openDialog}
-            disabled={isSaving}
+            disabled={!mounted || isSaving}
             className="inline-flex min-h-10 items-center gap-2 rounded-md bg-primary-blue px-4 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Plus aria-hidden="true" className="size-4" />
@@ -240,150 +247,158 @@ export default function RealisasiMatrix() {
         </div>
       </article>
 
-      <dialog
-        ref={dialogRef}
-        aria-labelledby="realisasi-dialog-title"
-        aria-describedby="realisasi-dialog-description"
-        onCancel={(event) => {
-          event.preventDefault();
-          void closeDialog();
-        }}
-        className={styles.dialog}
-      >
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
-          onClick={() => void closeDialog()}
-        >
-        <section
-          className="w-full max-w-lg bg-white rounded-lg shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-200"
-          onClick={(event) => event.stopPropagation()}
-        >
-          <header className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-5 sm:px-7">
-            <div className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-blue-50 text-blue-900">
-                <ClipboardList aria-hidden="true" className="size-5" />
-              </span>
-              <div>
-                <h2
-                  id="realisasi-dialog-title"
-                  className="text-lg font-semibold text-slate-900"
-                >
-                  Input Realisasi Biaya
-                </h2>
-                <p
-                  id="realisasi-dialog-description"
-                  className="mt-1 text-xs text-text-muted"
-                >
-                  Tambahkan nominal dan bukti pengeluaran.
-                </p>
-              </div>
-            </div>
-            <button
-              type="button"
-              aria-label="Tutup dialog"
-              onClick={() => void closeDialog()}
-              className="grid size-10 shrink-0 place-items-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+      {mounted
+        ? createPortal(
+            <dialog
+              ref={dialogRef}
+              aria-labelledby="realisasi-dialog-title"
+              aria-describedby="realisasi-dialog-description"
+              onCancel={(event) => {
+                event.preventDefault();
+                void closeDialog();
+              }}
+              className={styles.dialog}
             >
-              <X aria-hidden="true" className="size-5" />
-            </button>
-          </header>
-
-          <form
-            aria-labelledby="realisasi-dialog-title"
-            onSubmit={handleSubmit}
-            className="space-y-5 px-5 py-5 sm:px-7 sm:py-6"
-          >
-            <label className="block" htmlFor="expense-item">
-              <span className="mb-2 block text-sm font-medium text-text-primary">
-                Pilih Item Biaya <span aria-hidden="true">*</span>
-              </span>
-              <span className="relative block">
-                <select
-                  id="expense-item"
-                  name="expense-item"
-                  required
-                  autoFocus
-                  value={selectedItem}
-                  onChange={(event) => setSelectedItem(event.currentTarget.value)}
-                  className="min-h-12 w-full appearance-none rounded-md border border-slate-300 bg-white px-4 pr-10 text-base text-slate-900 outline-none transition-colors duration-150 hover:border-slate-500 focus-visible:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue/20"
-                >
-                  <option value="" disabled>
-                    Pilih item biaya
-                  </option>
-                  {rows.map((row) => (
-                    <option key={row.id} value={row.id}>
-                      {row.name}
-                    </option>
-                  ))}
-                </select>
-                <ChevronDown
-                  aria-hidden="true"
-                  className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-text-muted"
-                >
-                </ChevronDown>
-              </span>
-            </label>
-
-            <label className="block" htmlFor="realization-amount">
-              <span className="mb-2 block text-sm font-medium text-text-primary">
-                Nominal Realisasi <span aria-hidden="true">*</span>
-              </span>
-              <span className="flex min-h-12 items-center rounded-md border border-slate-300 bg-white transition-colors duration-150 focus-within:border-primary-blue focus-within:ring-2 focus-within:ring-primary-blue/20">
-                <span
-                  aria-hidden="true"
-                  className="pl-4 text-sm font-medium text-text-muted"
-                >
-                  Rp
-                </span>
-                <input
-                  id="realization-amount"
-                  name="realization-amount"
-                  type="number"
-                  min="1"
-                  step="1"
-                  inputMode="numeric"
-                  required
-                  value={amount}
-                  onChange={(event) => setAmount(event.currentTarget.value)}
-                  aria-describedby="realization-amount-help"
-                  className="min-h-12 w-full rounded-md bg-transparent px-3 font-mono text-base tabular-nums text-slate-900 outline-none"
-                  placeholder="0"
-                />
-              </span>
-              <span
-                id="realization-amount-help"
-                className="mt-1.5 block text-xs text-text-muted"
-              >
-                Masukkan jumlah dalam rupiah.
-              </span>
-            </label>
-
-            <FileDropzone
-              key={dropzoneKey}
-              title="Upload Bukti"
-              description="Pilih foto atau PDF sebagai bukti"
-            />
-
-            <footer className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
-              <button
-                type="button"
+              <div
+                className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
                 onClick={() => void closeDialog()}
-                className="min-h-10 rounded-md border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
               >
-                Batal
-              </button>
-              <button
-                type="submit"
-                disabled={!isReady}
-                className="min-h-10 rounded-md bg-primary-blue px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue disabled:cursor-not-allowed disabled:bg-primary-blue/40"
-              >
-                Simpan Realisasi
-              </button>
-            </footer>
-          </form>
-        </section>
-        </div>
-      </dialog>
+                <section
+                  className="w-full max-w-lg bg-white rounded-lg shadow-xl overflow-hidden max-h-[90vh] overflow-y-auto border border-slate-200"
+                  onClick={(event) => event.stopPropagation()}
+                >
+                  <header className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-5 sm:px-7">
+                    <div className="flex items-center gap-3">
+                      <span className="grid size-10 shrink-0 place-items-center rounded-md bg-blue-50 text-blue-900">
+                        <ClipboardList aria-hidden="true" className="size-5" />
+                      </span>
+                      <div>
+                        <h2
+                          id="realisasi-dialog-title"
+                          className="text-lg font-semibold text-slate-900"
+                        >
+                          Input Realisasi Biaya
+                        </h2>
+                        <p
+                          id="realisasi-dialog-description"
+                          className="mt-1 text-xs text-text-muted"
+                        >
+                          Tambahkan nominal dan bukti pengeluaran.
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label="Tutup dialog"
+                      onClick={() => void closeDialog()}
+                      className="grid size-10 shrink-0 place-items-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+                    >
+                      <X aria-hidden="true" className="size-5" />
+                    </button>
+                  </header>
+
+                  <form
+                    aria-labelledby="realisasi-dialog-title"
+                    onSubmit={handleSubmit}
+                    className="space-y-5 px-5 py-5 sm:px-7 sm:py-6"
+                  >
+                    <label className="block" htmlFor="expense-item">
+                      <span className="mb-2 block text-sm font-medium text-text-primary">
+                        Pilih Item Biaya <span aria-hidden="true">*</span>
+                      </span>
+                      <span className="relative block">
+                        <select
+                          id="expense-item"
+                          name="expense-item"
+                          required
+                          autoFocus
+                          value={selectedItem}
+                          onChange={(event) =>
+                            setSelectedItem(event.currentTarget.value)
+                          }
+                          className="min-h-12 w-full appearance-none rounded-md border border-slate-300 bg-white px-4 pr-10 text-base text-slate-900 outline-none transition-colors duration-150 hover:border-slate-500 focus-visible:border-primary-blue focus-visible:ring-2 focus-visible:ring-primary-blue/20"
+                        >
+                          <option value="" disabled>
+                            Pilih item biaya
+                          </option>
+                          {rows.map((row) => (
+                            <option key={row.id} value={row.id}>
+                              {row.name}
+                            </option>
+                          ))}
+                        </select>
+                        <ChevronDown
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-4 top-1/2 size-4 -translate-y-1/2 text-text-muted"
+                        />
+                      </span>
+                    </label>
+
+                    <label className="block" htmlFor="realization-amount">
+                      <span className="mb-2 block text-sm font-medium text-text-primary">
+                        Nominal Realisasi <span aria-hidden="true">*</span>
+                      </span>
+                      <span className="flex min-h-12 items-center rounded-md border border-slate-300 bg-white transition-colors duration-150 focus-within:border-primary-blue focus-within:ring-2 focus-within:ring-primary-blue/20">
+                        <span
+                          aria-hidden="true"
+                          className="pl-4 text-sm font-medium text-text-muted"
+                        >
+                          Rp
+                        </span>
+                        <input
+                          id="realization-amount"
+                          name="realization-amount"
+                          type="number"
+                          min="1"
+                          step="1"
+                          inputMode="numeric"
+                          required
+                          value={amount}
+                          onChange={(event) =>
+                            setAmount(event.currentTarget.value)
+                          }
+                          aria-describedby="realization-amount-help"
+                          className="min-h-12 w-full rounded-md bg-transparent px-3 font-mono text-base tabular-nums text-slate-900 outline-none"
+                          placeholder="0"
+                        />
+                      </span>
+                      <span
+                        id="realization-amount-help"
+                        className="mt-1.5 block text-xs text-text-muted"
+                      >
+                        Masukkan jumlah dalam rupiah.
+                      </span>
+                    </label>
+
+                    <FileDropzone
+                      key={dropzoneKey}
+                      title="Upload Bukti"
+                      description="Pilih foto atau PDF sebagai bukti"
+                    />
+
+                    <footer className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:justify-end">
+                      <button
+                        type="button"
+                        onClick={() => void closeDialog()}
+                        className="min-h-10 rounded-md border border-slate-300 bg-white px-5 text-sm font-semibold text-slate-700 transition-colors duration-150 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-500"
+                      >
+                        Batal
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={!isReady}
+                        className="min-h-10 rounded-md bg-primary-blue px-5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue disabled:cursor-not-allowed disabled:bg-primary-blue/40"
+                      >
+                        Simpan Realisasi
+                      </button>
+                    </footer>
+                  </form>
+                </section>
+              </div>
+            </dialog>,
+            document.body,
+          )
+        : null}
 
       {toast ? (
         <p

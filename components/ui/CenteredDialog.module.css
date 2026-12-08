@@ -11,19 +11,23 @@
   border: 0;
   background: transparent;
   color: inherit;
-  opacity: 0;
+  opacity: 1;
   transition-property: opacity, display, overlay;
   transition-duration: 180ms;
   transition-timing-function: ease-out;
   transition-behavior: allow-discrete;
 }
 
-.dialog[open]:where(:not([data-closing])) {
+.dialog[open]:not([data-closing]) {
   opacity: 1;
 }
 
+.dialog[open][data-closing] {
+  opacity: 0;
+}
+
 @starting-style {
-  .dialog[open]:where(:not([data-closing])) {
+  .dialog[open]:not([data-closing]) {
     opacity: 0;
   }
 }

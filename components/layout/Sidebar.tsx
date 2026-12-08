@@ -11,7 +11,7 @@ import {
   LayoutDashboard,
   type LucideIcon,
 } from "lucide-react";
-import { useAuth, type UserRole } from "@/hooks/useAuth";
+import type { AuthenticatedUser, UserRole } from "@/lib/authTypes";
 
 type NavigationItem = {
   label: string;
@@ -24,6 +24,7 @@ const navigationByRole: Record<UserRole, NavigationItem[]> = {
     { label: "Dashboard", href: "/", icon: LayoutDashboard },
     { label: "Referensi Data", href: "/referensi", icon: Database },
     { label: "Buat SPPD", href: "/sppd/create", icon: ClipboardList },
+    { label: "Verifikasi", href: "/verifikasi", icon: BadgeCheck },
   ],
   USER: [{ label: "Perjalanan Saya", href: "/sppd", icon: FileText }],
   KEUANGAN: [{ label: "Verifikasi", href: "/verifikasi", icon: BadgeCheck }],
@@ -74,10 +75,13 @@ function ActiveNavigation({ items }: { items: NavigationItem[] }) {
 
 type SidebarProps = {
   className?: string;
+  user: AuthenticatedUser;
 };
 
-export default function Sidebar({ className = "" }: SidebarProps) {
-  const { user } = useAuth();
+export default function Sidebar({
+  className = "",
+  user,
+}: SidebarProps) {
   const navigationItems = navigationByRole[user.role];
 
   return (

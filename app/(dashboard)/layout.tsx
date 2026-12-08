@@ -1,9 +1,16 @@
+import { redirect } from "next/navigation";
 import Sidebar from "@/components/layout/Sidebar";
 import Topbar from "@/components/layout/Topbar";
+import { getAuthenticatedUser } from "@/lib/serverAuth";
 
-export default function DashboardLayout({
+export const instant = false;
+
+export default async function DashboardLayout({
   children,
 }: LayoutProps<"/">) {
+  const user = await getAuthenticatedUser();
+  if (!user) redirect("/login");
+
   return (
     <div className="min-h-dvh bg-page-bg text-slate-900">
       <a
@@ -12,9 +19,12 @@ export default function DashboardLayout({
       >
         Lewati ke konten utama
       </a>
-      <Sidebar className="fixed inset-y-0 left-0 z-40 hidden lg:flex" />
+      <Sidebar
+        user={user}
+        className="fixed inset-y-0 left-0 z-40 hidden lg:flex"
+      />
       <div className="min-h-dvh pt-16 lg:pl-60">
-        <Topbar />
+        <Topbar user={user} />
         <main
           id="main-content"
           className="mx-auto w-full max-w-[1600px] px-4 pb-8 pt-6 sm:px-6 lg:px-8"

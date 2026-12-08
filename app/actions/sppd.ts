@@ -2,7 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { isMockAdmin } from "@/lib/serverAuth";
+import { requireRole } from "@/lib/serverAuth";
 import { db } from "@/src/prisma/db";
 
 const dateOnlySchema = z
@@ -63,12 +63,6 @@ export type CreateSppdActionState = {
   message: string;
 };
 
-function isAdmin() {
-  if (!isMockAdmin()) {
-    redirect("/");
-  }
-}
-
 function dateInputToUtcDate(value: string) {
   const [year, month, day] = value.split("-").map(Number);
   return new Date(Date.UTC(year, month - 1, day));
@@ -78,7 +72,7 @@ export async function createSPPD(
   _previousState: CreateSppdActionState,
   formData: FormData,
 ): Promise<CreateSppdActionState> {
-  isAdmin();
+  await requireRole("ADMIN");
 
   const rawRows = formData.get("rows");
   let rows: unknown;

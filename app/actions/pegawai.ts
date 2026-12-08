@@ -3,7 +3,7 @@
 import bcrypt from "bcrypt";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { isMockAdmin } from "@/lib/serverAuth";
+import { requireRole } from "@/lib/serverAuth";
 import { db } from "@/src/prisma/db";
 
 const roleSchema = z.enum(["ADMIN", "USER", "KEUANGAN"]);
@@ -50,9 +50,7 @@ export type PegawaiActionState = {
 };
 
 function requireAdmin() {
-  if (!isMockAdmin()) {
-    throw new Error("Forbidden: ADMIN access is required.");
-  }
+  return requireRole("ADMIN");
 }
 
 function validationError(
@@ -78,7 +76,7 @@ export async function createPegawai(
   _previousState: PegawaiActionState,
   formData: FormData,
 ): Promise<PegawaiActionState> {
-  requireAdmin();
+  await requireAdmin();
 
   const parsed = createPegawaiSchema.safeParse({
     nama: formData.get("nama"),
@@ -125,7 +123,7 @@ export async function updatePegawai(
   _previousState: PegawaiActionState,
   formData: FormData,
 ): Promise<PegawaiActionState> {
-  requireAdmin();
+  await requireAdmin();
 
   const parsed = updatePegawaiSchema.safeParse({
     id: formData.get("id"),
@@ -195,7 +193,7 @@ export async function deletePegawai(
   _previousState: PegawaiActionState,
   formData: FormData,
 ): Promise<PegawaiActionState> {
-  requireAdmin();
+  await requireAdmin();
 
   const parsed = deletePegawaiSchema.safeParse({
     id: formData.get("id"),

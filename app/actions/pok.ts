@@ -3,7 +3,7 @@
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { db } from "@/src/prisma/db";
-import { isMockAdmin } from "@/lib/serverAuth";
+import { requireRole } from "@/lib/serverAuth";
 
 const createKodeAnggaranSchema = z.object({
   kode: z.string().trim().min(1, "Kode wajib diisi.").max(64, "Kode terlalu panjang."),
@@ -39,17 +39,15 @@ export type PokActionState = {
   fieldErrors?: Partial<Record<PokField, string>>;
 };
 
-function requireMockAdmin() {
-  if (!isMockAdmin()) {
-    throw new Error("Forbidden: ADMIN access is required.");
-  }
+function requireAdmin() {
+  return requireRole("ADMIN");
 }
 
 export async function createKodeAnggaran(
   _previousState: PokActionState,
   formData: FormData,
 ): Promise<PokActionState> {
-  requireMockAdmin();
+  await requireAdmin();
 
   const parsed = createKodeAnggaranSchema.safeParse({
     kode: formData.get("kode"),
@@ -96,7 +94,7 @@ export async function deleteKodeAnggaran(
   _previousState: PokActionState,
   formData: FormData,
 ): Promise<PokActionState> {
-  requireMockAdmin();
+  await requireAdmin();
 
   const parsed = deleteKodeAnggaranSchema.safeParse({
     id: formData.get("id"),

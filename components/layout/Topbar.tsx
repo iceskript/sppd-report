@@ -1,9 +1,10 @@
 "use client";
 
-import { Bell, ChevronRight, Search } from "lucide-react";
+import { Bell, ChevronRight, LogOut, Search } from "lucide-react";
 import { Suspense } from "react";
 import { usePathname } from "next/navigation";
-import { useAuth } from "@/hooks/useAuth";
+import type { AuthenticatedUser } from "@/lib/authTypes";
+import { signOutUser } from "@/app/actions/auth";
 import MobileNavigation from "./MobileNavigation";
 
 function CurrentPageTitle() {
@@ -15,7 +16,7 @@ function CurrentPageTitle() {
         ? "Detail SPPD"
         : pathname === "/sppd"
           ? "Perjalanan Saya"
-          : pathname === "/verifikasi"
+          : pathname.startsWith("/verifikasi")
             ? "Verifikasi"
             : "Administrasi";
 
@@ -29,8 +30,7 @@ function CurrentPageTitle() {
   );
 }
 
-export default function Topbar() {
-  const { user } = useAuth();
+export default function Topbar({ user }: { user: AuthenticatedUser }) {
   const initials = user.name
     .split(" ")
     .map((part) => part[0])
@@ -41,7 +41,7 @@ export default function Topbar() {
   return (
     <header className="fixed inset-x-0 top-0 z-30 flex min-h-16 items-center justify-between border-b border-slate-200 bg-white px-4 shadow-[0_1px_2px_rgba(15,23,42,0.04)] sm:px-6 lg:left-60 lg:px-8">
       <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-        <MobileNavigation />
+        <MobileNavigation user={user} />
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-2 text-[0.8125rem]">
             <li className="hidden text-slate-500 sm:block">Beranda</li>
@@ -100,6 +100,15 @@ export default function Topbar() {
             </span>
           </span>
         </div>
+        <form action={signOutUser}>
+          <button
+            type="submit"
+            aria-label="Keluar dari akun"
+            className="grid size-10 place-items-center rounded-md text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-blue"
+          >
+            <LogOut aria-hidden="true" className="size-[18px]" />
+          </button>
+        </form>
       </div>
     </header>
   );

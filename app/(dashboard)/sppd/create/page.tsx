@@ -4,15 +4,15 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import CreateSppdForm from "@/components/sppd/CreateSppdForm";
-import { isMockAdmin } from "@/lib/serverAuth";
+import { getAuthenticatedUser } from "@/lib/serverAuth";
 import { db } from "@/src/prisma/db";
 
 async function CreateSppdContent() {
   await connection();
 
-  if (!isMockAdmin()) {
-    redirect("/");
-  }
+  const user = await getAuthenticatedUser();
+  if (!user) redirect("/login");
+  if (user.role !== "ADMIN") redirect("/");
 
   const [users, kodeAnggaran] = await Promise.all([
     db.orm.public.User.where({ role: "USER" })

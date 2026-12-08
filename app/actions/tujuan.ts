@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { isMockAdmin } from "@/lib/serverAuth";
+import { requireRole } from "@/lib/serverAuth";
 import { db } from "@/src/prisma/db";
 
 const amountSchema = z
@@ -47,9 +47,7 @@ export type TujuanActionState = {
 };
 
 function requireAdmin() {
-  if (!isMockAdmin()) {
-    throw new Error("Forbidden: ADMIN access is required.");
-  }
+  return requireRole("ADMIN");
 }
 
 function validationError(error: z.ZodError): TujuanActionState {
@@ -80,7 +78,7 @@ export async function createTujuan(
   _previousState: TujuanActionState,
   formData: FormData,
 ): Promise<TujuanActionState> {
-  requireAdmin();
+  await requireAdmin();
 
   const parsed = createTujuanSchema.safeParse(formValues(formData));
   if (!parsed.success) return validationError(parsed.error);
@@ -100,7 +98,7 @@ export async function updateTujuan(
   _previousState: TujuanActionState,
   formData: FormData,
 ): Promise<TujuanActionState> {
-  requireAdmin();
+  await requireAdmin();
 
   const parsed = updateTujuanSchema.safeParse({
     id: formData.get("id"),
@@ -130,7 +128,7 @@ export async function deleteTujuan(
   _previousState: TujuanActionState,
   formData: FormData,
 ): Promise<TujuanActionState> {
-  requireAdmin();
+  await requireAdmin();
 
   const parsed = deleteTujuanSchema.safeParse({
     id: formData.get("id"),

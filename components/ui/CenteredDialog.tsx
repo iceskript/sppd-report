@@ -6,9 +6,11 @@ import {
   useEffect,
   useImperativeHandle,
   useRef,
+  useState,
   type MouseEvent,
   type ReactNode,
 } from "react";
+import { createPortal } from "react-dom";
 import styles from "./CenteredDialog.module.css";
 
 type ModalWidth = "max-w-md" | "max-w-lg" | "max-w-xl";
@@ -32,8 +34,14 @@ const CenteredDialog = forwardRef<CenteredDialogHandle, CenteredDialogProps>(
   ) {
     const dialogRef = useRef<HTMLDialogElement>(null);
     const suppressNextCloseRef = useRef(false);
+    const [mounted, setMounted] = useState(false);
 
     useEffect(() => {
+      setMounted(true);
+    }, []);
+
+    useEffect(() => {
+      if (!mounted) return;
       const dialog = dialogRef.current;
       if (!dialog) return;
 
@@ -45,7 +53,7 @@ const CenteredDialog = forwardRef<CenteredDialogHandle, CenteredDialogProps>(
           dialog.close();
         }
       };
-    }, []);
+    }, [mounted]);
 
     const closeDialog = useCallback(async () => {
       const dialog = dialogRef.current;
@@ -95,7 +103,9 @@ const CenteredDialog = forwardRef<CenteredDialogHandle, CenteredDialogProps>(
       onClose();
     }
 
-    return (
+    if (!mounted) return null;
+
+    return createPortal(
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
@@ -118,7 +128,8 @@ const CenteredDialog = forwardRef<CenteredDialogHandle, CenteredDialogProps>(
             {children}
           </div>
         </div>
-      </dialog>
+      </dialog>,
+      document.body,
     );
   },
 );

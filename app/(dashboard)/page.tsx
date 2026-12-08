@@ -7,6 +7,8 @@ import {
   kpiMetrics,
   type TravelStatus,
 } from "@/lib/mockData";
+import { getAuthenticatedUser } from "@/lib/serverAuth";
+import { redirect } from "next/navigation";
 
 const currencyFormatter = new Intl.NumberFormat("id-ID", {
   style: "currency",
@@ -22,10 +24,13 @@ const statusStyles: Record<TravelStatus, string> = {
   Draft: "border border-slate-200 bg-slate-100 text-slate-600",
 };
 
-export default function DashboardPage() {
+export default async function DashboardPage() {
+  const user = await getAuthenticatedUser();
+  if (!user) redirect("/login");
+
   return (
     <section aria-labelledby="dashboard-title" className="space-y-5">
-      <DashboardHeader />
+      <DashboardHeader role={user.role} />
 
       <section
         aria-label="Indikator kinerja utama"

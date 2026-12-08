@@ -5,7 +5,7 @@ import PegawaiManager from "@/components/master-pegawai/PegawaiManager";
 import PokPanel from "@/components/referensi/PokPanel";
 import ReferensiTabs from "@/components/referensi/ReferensiTabs";
 import TujuanManager from "@/components/master-tujuan/TujuanManager";
-import { isMockAdmin } from "@/lib/serverAuth";
+import { getAuthenticatedUser } from "@/lib/serverAuth";
 import { db } from "@/src/prisma/db";
 
 const currencyFormatter = new Intl.NumberFormat("id-ID", {
@@ -17,7 +17,9 @@ const currencyFormatter = new Intl.NumberFormat("id-ID", {
 async function ReferensiContent() {
   await connection();
 
-  if (!isMockAdmin()) redirect("/");
+  const user = await getAuthenticatedUser();
+  if (!user) redirect("/login");
+  if (user.role !== "ADMIN") redirect("/");
 
   const [kodeAnggaran, tujuan, pegawai] = await Promise.all([
     db.orm.public.KodeAnggaran
